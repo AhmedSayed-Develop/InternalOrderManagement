@@ -1,0 +1,105 @@
+﻿@model InternalOrderManagement.Models.Order
+
+@{
+    ViewData["Title"] = "Neue Bestellung";
+}
+
+<div class="container py-4" style="max-width: 920px;">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h1 class="h3 mb-1">Neue Bestellung</h1>
+            <div class="text-muted">Interne Bestellverwaltung</div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Zur Übersicht
+        </a>
+    </div>
+</div>
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form asp-action="Create" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label asp-for="DepartmentId" class="form-label fw-medium">Abteilung</label>
+                        <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.DepartmentId">
+                            <option value="">Bitte auswählen…</option>
+                        </select>
+                        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label asp-for="ContactPerson" class="form-label fw-medium">Ansprechpartner</label>
+                        <input asp-for="ContactPerson" class="form-control" placeholder="Optional (z. B. Max Mustermann)" />
+                        <span asp-validation-for="ContactPerson" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="ItemName" class="form-label fw-medium">Artikel / Bezeichnung</label>
+                        <input asp-for="ItemName" class="form-control" placeholder="z. B. Handschuhe, Werkzeug, Verbrauchsmaterial" />
+                        <span asp-validation-for="ItemName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label asp-for="Quantity" class="form-label fw-medium">Stückzahl</label>
+                        <input asp-for="Quantity" class="form-control" type="number" min="1" step="1" />
+                        <span asp-validation-for="Quantity" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                        <label asp-for="RequestedDeliveryDate" class="form-label fw-medium">Gewünschtes Lieferdatum</label>
+                        <input asp-for="RequestedDeliveryDate" class="form-control" type="date" />
+                        <span asp-validation-for="RequestedDeliveryDate" class="text-danger small"></span>
+                        <div class="form-text">Optional – leer lassen, wenn noch kein Termin feststeht.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label fw-medium">Bemerkungen</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Optional: interne Hinweise, Rückfragen, Besonderheiten"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex flex-column flex-sm-row gap-2 justify-content-end">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Abbrechen
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Bestellung anlegen
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+            <div class="alert alert-warning">
+                <strong>Formular ist ungültig.</strong>
+                Bitte Eingaben prüfen.
+            </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+            <div class="alert alert-warning mt-3">
+                <strong>Debug – Validierungsfehler:</strong>
+                <ul class="mb-0">
+                    @foreach (var kv in ViewData.ModelState)
+                    {
+                        foreach (var err in kv.Value.Errors)
+                        {
+                            <li><strong>@kv.Key</strong>: @err.ErrorMessage</li>
+                        }
+                    }
+                </ul>
+            </div>
+    }
+}

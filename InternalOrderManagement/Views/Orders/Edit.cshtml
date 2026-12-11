@@ -1,0 +1,113 @@
+﻿@model InternalOrderManagement.Models.Order
+
+@{
+    ViewData["Title"] = "Bestellung bearbeiten";
+}
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h1 class="h4 mb-1">Bestellung bearbeiten</h1>
+            <div class="text-muted small">
+                Hier kannst du Status und Details der Bestellung aktualisieren.
+            </div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Zur Übersicht
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form asp-action="Edit" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Bestellnummer</label>
+                        <div class="form-control bg-light d-flex align-items-center">
+                            <span class="fw-semibold">@Model.OrderNumber</span>
+                        </div>
+                        <div class="form-text">Automatisch vergeben (nicht änderbar).</div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Erstellt am</label>
+                        <div class="form-control bg-light d-flex align-items-center">
+                            <span>@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                        </div>
+                        <div class="form-text">Wird beim Anlegen automatisch gesetzt.</div>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="col-12 col-md-6">
+                        <label asp-for="DepartmentId" class="form-label fw-semibold">Abteilung</label>
+                        <select asp-for="DepartmentId" class="form-select" asp-items="ViewBag.DepartmentId"></select>
+                        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-12 col-md-6">
+                        <label asp-for="StatusId" class="form-label fw-semibold">Status</label>
+                        <select asp-for="StatusId" class="form-select" asp-items="ViewBag.StatusId"></select>
+                        <span asp-validation-for="StatusId" class="text-danger small"></span>
+                        <div class="form-text">Statusänderungen bilden den Bearbeitungsfortschritt ab.</div>
+                    </div>
+
+                    <!-- ContactPerson -->
+                    <div class="col-12 col-md-6">
+                        <label asp-for="ContactPerson" class="form-label fw-semibold">Ansprechpartner (optional)</label>
+                        <input asp-for="ContactPerson" class="form-control" placeholder="z. B. Müller" />
+                        <span asp-validation-for="ContactPerson" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="col-12 col-md-6">
+                        <label asp-for="Quantity" class="form-label fw-semibold">Stückzahl</label>
+                        <input asp-for="Quantity" class="form-control" type="number" min="1" step="1" />
+                        <span asp-validation-for="Quantity" class="text-danger small"></span>
+                    </div>
+
+                    <!-- ItemName -->
+                    <div class="col-12">
+                        <label asp-for="ItemName" class="form-label fw-semibold">Artikelbezeichnung</label>
+                        <input asp-for="ItemName" class="form-control" placeholder="z. B. Handschuhe, Kartons, Schrauben..." />
+                        <span asp-validation-for="ItemName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- RequestedDeliveryDate -->
+                    <div class="col-12 col-md-6">
+                        <label asp-for="RequestedDeliveryDate" class="form-label fw-semibold">Gewünschtes Lieferdatum</label>
+                        <input asp-for="RequestedDeliveryDate" type="date" class="form-control" />
+                        <span asp-validation-for="RequestedDeliveryDate" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label fw-semibold">Bemerkungen (optional)</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Interne Hinweise..."></textarea>
+                        <span asp-validation-for="Notes" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Änderungen speichern
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-auto">
+                        Abbrechen
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

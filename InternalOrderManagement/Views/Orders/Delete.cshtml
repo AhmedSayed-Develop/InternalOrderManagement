@@ -1,0 +1,108 @@
+﻿@model InternalOrderManagement.Models.Order
+
+@{
+    ViewData["Title"] = "Bestellung löschen";
+    var statusName = Model.Status?.StatusName ?? "-";
+    var badge = statusName switch
+    {
+        "Neu" => "bg-secondary",
+        "In Bearbeitung" => "bg-warning text-dark",
+        "Bestellt" => "bg-info text-dark",
+        "Erledigt" => "bg-success",
+        _ => "bg-dark"
+    };
+}
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+        <div>
+            <h1 class="h4 mb-1">Bestellung löschen</h1>
+            <div class="text-muted small">
+                Bestellnummer: <span class="fw-semibold">@Model.OrderNumber</span>
+            </div>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            Zur Übersicht
+        </a>
+    </div>
+
+    <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+        <div class="fw-semibold">Achtung:</div>
+        <div>
+            Diese Aktion kann nicht rückgängig gemacht werden.
+            Bitte prüfe die Daten, bevor du löschst.
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <div class="row g-3">
+                <div class="col-12">
+                    <span class="badge @badge px-3 py-2">@statusName</span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">Abteilung</div>
+                    <div class="fw-semibold">@(Model.Department?.Name ?? "-")</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">Ansprechpartner</div>
+                    <div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.ContactPerson) ? "-" : Model.ContactPerson)</div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">Artikelbezeichnung</div>
+                    <div class="fw-semibold">@Model.ItemName</div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">Stückzahl</div>
+                    <div class="fw-semibold">@Model.Quantity</div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">Lieferdatum</div>
+                    <div class="fw-semibold">
+                        @(Model.RequestedDeliveryDate.HasValue
+                                                ? Model.RequestedDeliveryDate.Value.ToString("dd.MM.yyyy")
+                                                : "-")
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">Erstellt am</div>
+                    <div class="fw-semibold">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">Bemerkungen</div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                    {
+                        <div class="border rounded p-3 bg-light">
+                            @Model.Notes
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted fst-italic">-</div>
+                    }
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <form asp-action="Delete" method="post" class="d-flex gap-2">
+                <input type="hidden" asp-for="Id" />
+
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                    Abbrechen
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    Ja, endgültig löschen
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
